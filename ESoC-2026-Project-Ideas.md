@@ -1,8 +1,11 @@
+## About SHAP
+[SHAP](https://github.com/shap/shap) (SHapley Additive exPlanations) is a unified approach to explain the output of any machine learning model. SHAP powers millions of users and your contributions could help to significantly improve their experience.
+
 ### Move performance critical functions from numba to C++
 Currently we have 15 functions that use numba's `njit` functionality to compile those just-in-time.
 This works reasonably well but we have had problems with numba recently, namely on our MacOS CI jobs and the delay
 in supporting new python versions quickly. Therefore we want to move those functions to C++ via [nanobind](https://nanobind.readthedocs.io/en/latest/) and make sure that we match the speed of numba to get rid of the `numba/llvmlite` dependency for SHAP. We need to test this properly, to make sure no memory errors appear.
-Furthermore, we have one `Cython` function, which should be moved to C++ as well. Optionally, we could move the code in [`_cext`](https://github.com/shap/shap/tree/master/shap/cext) to `nanobind` as well to provide a more modern approach for C++ extensions. 
+Furthermore, we have one `Cython` function, which should be moved to C++ as well.
 
 The goal is to move all of the following functions to C++:
   - [`_compute_grey_code_row_values`](https://github.com/shap/shap/blob/master/shap/explainers/_exact.py#L227)                                                                          
@@ -21,10 +24,12 @@ The goal is to move all of the following functions to C++:
   - [`_init_masks`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L422)                                                                                          
   - [`_rec_fill_masks`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L434)                                                                                      
   - [`_exp_val`](https://github.com/shap/shap/blob/master/shap/explainers/_kernel_lib.pyx#L13) (Cython)  
-  - [`_cext`](https://github.com/shap/shap/tree/master/shap/cext) (C API with `PyObject` overhead)
+
+Optionally, we could move the existing code in [`_cext`](https://github.com/shap/shap/tree/master/shap/cext) (C API with `PyObject` overhead) to `nanobind` as well to provide a more modern approach for C++ extensions.
 
 **Expected Time**: 200-250 hours<br>
-**Difficulty Rating**: Medium-Hard<br>
+**Difficulty Rating**: Hard<br>
+**Required Skills**: C++, Python
 **Potential Mentors**: Tobias Pitters
 
 <!--### Increase test coverage of SHAP
@@ -47,16 +52,17 @@ supported models with this new behaviour. We'll target scikit-learns
 tree structure, see here:
 https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html.
 Finally adding DeprecationWarnings to a list of models (to be defined)
-will round up the feature.
+will round out the feature.
 
 Goals:
  - prototype a `TreeEnsemble.from_trees` classmethod
- - thoroughly test the the method against all currently supported tree models
+ - thoroughly test the method against all currently supported tree models
  - build a notebook, showing how to calculate SHAP values from currently supported models using this new functionality
  - deprecate a list of currently supported models (smaller libraries like `gpboost`, `ngboost`, etc.)
 
 **Expected Time**: 200 hours<br>
 **Difficulty Rating**: Medium<br>
+**Required Skills**: Python, familiarity with tree-based ML models and scikit-learn<br>
 **Potential Mentors**: Tobias Pitters
 
 <!--
