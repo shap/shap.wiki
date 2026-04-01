@@ -27,20 +27,20 @@ The goal is to move all of the following functions to C++:
 **Difficulty Rating**: Medium-Hard<br>
 **Potential Mentors**: Tobias Pitters
 
-### Increase test coverage of SHAP
+<!--### Increase test coverage of SHAP
 SHAP currently sits at around ~65% test coverage which is quite low. There is some dead code in the repository, which should be identified, flagged and excluded from test coverage reports. Furthermore we want to increase the test coverage as far as possible. 
 This project involves to dive into the complete code base, understand what is used for which use cases.
 
 **Expected Time**: 100-200 hours<br>
 **Difficulty Rating**: Easy<br>
 **Potential Mentors**: Tobias Pitters
-
+-->
 ### Unify SHAP value calculation from Tree-based Models
 
-SHAP currently supports lots of small tree libraries explicitly. In
-future releases we want to have this done implicitly, for more
-information please read: https://github.com/shap/shap/issues/4212. Therefore the
-initial plan is to prototype a TreeEnsemble.from_trees classmethod, that
+SHAP currently supports lots of small tree libraries explicitly, see [here](https://github.com/shap/shap/blob/master/shap/explainers/_tree.py#L1027-L1241). We previously had lots of problems with a couple of these libraries, effectively blocking our CI, see [this issue](https://github.com/shap/shap/issues/4212) for further details. There is even interest in adding more models (see [here](https://github.com/shap/shap/issues/4164)).
+Currently SHAP creates a [`TreeEnsemble`](https://github.com/shap/shap/blob/master/shap/explainers/_tree.py#L921) from all those different models, which is then used to calculate the SHAP values efficiently. In order to not support more and more libraries, we plan to provide a `TreeEnsemble.from_trees` classmethod, with a well defined and communicated interface such that users or package maintainers are able to provide a way to generate the `TreeEnsemble` object and SHAP values from there.
+Therefore the
+initial plan is to prototype a `TreeEnsemble.from_trees` classmethod, that
 generates the object necessary for SHAP to explain the model. Once this
 works, we want to have an exhaustive test suite for all currently
 supported models with this new behaviour. We'll target scikit-learns
@@ -49,10 +49,17 @@ https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.ht
 Finally adding DeprecationWarnings to a list of models (to be defined)
 will round up the feature.
 
+Goals:
+ - prototype a `TreeEnsemble.from_trees` classmethod
+ - thoroughly test the the method against all currently supported tree models
+ - build a notebook, showing how to calculate SHAP values from currently supported models using this new functionality
+ - deprecate a list of currently supported models (smaller libraries like `gpboost`, `ngboost`, etc.)
+
 **Expected Time**: 200 hours<br>
 **Difficulty Rating**: Medium<br>
 **Potential Mentors**: Tobias Pitters
 
+<!--
 ### Restructure Plotting Behaviour
 We want to restructure the plotting behaviour in SHAP, see
 https://github.com/shap/shap/issues/3411 for a detailed breakdown. First
@@ -62,3 +69,4 @@ know the code and then tackling the open issues one by one.
 **Expected Time**: 200 hours<br>
 **Difficulty Rating**: Medium<br>
 **Potential Mentors**: Tobias Pitters
+-->
