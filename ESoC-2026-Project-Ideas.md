@@ -29,7 +29,7 @@ Optionally, we could move the existing code in [`_cext`](https://github.com/shap
 
 **Expected Time**: 200-250 hours<br>
 **Difficulty Rating**: Hard<br>
-**Required Skills**: C++, Python
+**Required Skills**: C++, Python<br>
 **Potential Mentors**: Tobias Pitters
 
 <!--### Increase test coverage of SHAP
