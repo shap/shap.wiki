@@ -1,8 +1,27 @@
 ### Move performance critical functions from numba to C++
-Currently we have 16 functions that use numba's `njit` functionality to compile those just-in-time.
+Currently we have 15 functions that use numba's `njit` functionality to compile those just-in-time.
 This works reasonably well but we have had problems with numba recently, namely on our MacOS CI jobs and the delay
-in supporting new python versions quickly. Therefore we want to move those functions to C++ via [nanobind](https://nanobind.readthedocs.io/en/latest/) and make sure that we match the speed of numba to get rid of the `numba/llvmlite` dependency for SHAP.
+in supporting new python versions quickly. Therefore we want to move those functions to C++ via [nanobind](https://nanobind.readthedocs.io/en/latest/) and make sure that we match the speed of numba to get rid of the `numba/llvmlite` dependency for SHAP. We need to test this properly, to make sure no memory errors appear.
 Furthermore, we have one `Cython` function, which should be moved to C++ as well. Optionally, we could move the code in [`_cext`](https://github.com/shap/shap/tree/master/shap/cext) to `nanobind` as well to provide a more modern approach for C++ extensions. 
+
+The goal is to move all of the following functions to C++:
+  - [`_compute_grey_code_row_values`](https://github.com/shap/shap/blob/master/shap/explainers/_exact.py#L227)                                                                          
+  - [`_compute_grey_code_row_values_st`](https://github.com/shap/shap/blob/master/shap/explainers/_exact.py#L261)                                                                       
+  - [`lower_credit`](https://github.com/shap/shap/blob/master/shap/explainers/_partition.py#L768)                                                                                       
+  - [`_single_delta_mask`](https://github.com/shap/shap/blob/master/shap/maskers/_tabular.py#L202)                                                                                      
+  - [`_delta_masking`](https://github.com/shap/shap/blob/master/shap/maskers/_tabular.py#L214)                                                                                          
+  - [`_jit_build_partition_tree`](https://github.com/shap/shap/blob/master/shap/maskers/_image.py#L175)                                                                                 
+  - [`_pt_shuffle_rec`](https://github.com/shap/shap/blob/master/shap/utils/_clustering.py#L51)                                                                                         
+  - [`delta_minimization_order`](https://github.com/shap/shap/blob/master/shap/utils/_clustering.py#L78)                                                                                
+  - [`_reverse_window`](https://github.com/shap/shap/blob/master/shap/utils/_clustering.py#L93)                                                                                         
+  - [`_reverse_window_score_gain`](https://github.com/shap/shap/blob/master/shap/utils/_clustering.py#L101)
+  - [`_mask_delta_score`](https://github.com/shap/shap/blob/master/shap/utils/_clustering.py#L118)                                                                                      
+  - [`_build_fixed_single_output`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L352)                                                                           
+  - [`_build_fixed_multi_output`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L377)                                                                            
+  - [`_init_masks`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L422)                                                                                          
+  - [`_rec_fill_masks`](https://github.com/shap/shap/blob/master/shap/utils/_masked_model.py#L434)                                                                                      
+  - [`_exp_val`](https://github.com/shap/shap/blob/master/shap/explainers/_kernel_lib.pyx#L13) (Cython)  
+  - [`_cext`](https://github.com/shap/shap/tree/master/shap/cext) (C API with `PyObject` overhead)
 
 **Expected Time**: 200-250 hours<br>
 **Difficulty Rating**: Medium-Hard<br>
